@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    v: 17,
+    date: '2026-12-26',
+    title: 'Workout mode',
+    points: [
+      'Home now has a Workout button in the top right. Tap it to switch into INVINCIBLE, including today’s Push Day card.',
+      'INVINCIBLE keeps its own dark look, tabs, and saved progress. Tap Runner in that header to come back.',
+      'Runner’s Home, Record, Nutrition, and You tabs are unchanged.'
+    ]
+  },
+  {
     v: 16,
     date: '2026-10-31',
     title: 'Glass share cards + new icon',

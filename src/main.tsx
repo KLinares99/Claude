@@ -1,16 +1,18 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './App'
+import ModeShell from './ModeShell'
 import './index.css'
+import { applyModeChrome, loadAppMode } from './lib/appMode'
 import { getData } from './lib/storage'
 import { applyAccent } from './lib/theme'
 
 // Paint the accent before first render so there's no color flash.
 applyAccent(getData().settings.accent)
+applyModeChrome(loadAppMode())
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <ModeShell />
   </React.StrictMode>
 )
 

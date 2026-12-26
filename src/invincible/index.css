@@ -1,0 +1,68 @@
+/* INVINCIBLE styles — scoped so Runner's Liquid Glass rules never apply here. */
+
+.invincible-root {
+  min-height: 100vh;
+  background: #0b1418;
+  color: #f1f5f9;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.invincible-root .nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.invincible-root .card {
+  @apply bg-forge-panel border border-forge-border rounded-2xl p-5;
+}
+
+.invincible-root .card-tight {
+  @apply bg-forge-panel border border-forge-border rounded-2xl p-4;
+}
+
+.invincible-root .badge {
+  @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
+}
+
+.invincible-root .cite {
+  @apply text-[11px] text-forge-dim/80 italic;
+}
+
+.invincible-root .stat-num {
+  @apply font-black tracking-tight;
+  font-variant-numeric: tabular-nums;
+}
+
+.invincible-root .btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+}
+
+.invincible-root .btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed bg-forge-teal text-[#06222a] hover:bg-[#4ac6d4] px-4 py-2.5;
+}
+
+.invincible-root .btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed bg-forge-panel2 text-slate-200 border border-forge-border hover:bg-[#1c2f37] px-4 py-2.5;
+}
+
+.invincible-root .input {
+  @apply bg-forge-bg border border-forge-border rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-forge-teal;
+  font-variant-numeric: tabular-nums;
+}
+
+.invincible-root .section-title {
+  @apply text-xl font-bold text-white;
+}
+
+.invincible-root .section-sub {
+  @apply text-forge-dim text-sm;
+}
+
+.invincible-root .no-scrollbar::-webkit-scrollbar { display: none; }
+.invincible-root .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.invincible-root .leaflet-container {
+  font-family: inherit;
+  background: #0b1418;
+}
