@@ -15,6 +15,10 @@ goals. All data stays on-device (localStorage) with export/import backup.
 1. **Home** — weekly snapshot (distance / time / runs vs. goal, streak) and
    a Strava-style activity feed with route previews; tap an activity for the
    full map, stats and mile splits; manual logging for treadmill runs.
+   A **Workout** button in the top right switches into INVINCIBLE
+   (calisthenics, Push Day card, and the rest of that app). Tap **Runner**
+   in the INVINCIBLE header to switch back. The two apps keep separate
+   styles and `localStorage` keys (`runner:v1` vs `forge:v1`).
 2. **Record** — live GPS run (map, time, distance, avg pace, calories,
    splits) plus an **Intervals** mode (run/walk workouts with a cadence
    metronome and audio cues).

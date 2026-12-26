@@ -9,17 +9,28 @@
     --brand-dark: 29 78 216;
     --brand-soft: 219 234 254;
   }
-  html {
+  html.mode-runner,
+  html:not(.mode-workout) {
     background: #eef0f4;
   }
-  body {
+  html.mode-workout {
+    background: #0b1418;
+  }
+  html.mode-runner body,
+  html:not(.mode-workout) body {
     @apply text-ink antialiased;
     background: transparent;
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
+  html.mode-workout body {
+    color: #f1f5f9;
+    background: #0b1418;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
   /* tabular numbers everywhere stats/timers live */
-  .nums {
+  .runner-root .nums {
     font-variant-numeric: tabular-nums;
     font-feature-settings: 'tnum';
   }
@@ -27,7 +38,7 @@
 
 @layer components {
   /* Content surface: a Liquid Glass panel over the tinted backdrop */
-  .card {
+  .runner-root .card {
     @apply rounded-[22px];
     isolation: isolate;
     background: rgba(255, 255, 255, 0.56);
@@ -39,51 +50,64 @@
       inset 0 0 0 0.5px rgba(255, 255, 255, 0.35),
       0 6px 24px rgba(15, 23, 42, 0.07);
   }
-  .card-pad {
-    @apply card p-4;
+  .runner-root .card-pad {
+    @apply rounded-[22px] p-4;
+    isolation: isolate;
+    background: rgba(255, 255, 255, 0.56);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 0.5px solid rgba(255, 255, 255, 0.8);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 0 0 0.5px rgba(255, 255, 255, 0.35),
+      0 6px 24px rgba(15, 23, 42, 0.07);
   }
-  .stat-num {
-    @apply font-semibold nums tracking-tight text-ink;
+  .runner-root .stat-num {
+    @apply font-semibold tracking-tight text-ink;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
   }
   /* sentence-case caption above a value (iOS no longer forces uppercase) */
-  .label {
+  .runner-root .label {
     @apply text-[13px] font-normal text-dim;
   }
   /* iOS large title */
-  .large-title {
+  .runner-root .large-title {
     @apply text-[34px] leading-[41px] font-bold tracking-tight text-ink;
   }
-  .btn {
+  .runner-root .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-opacity active:opacity-60 disabled:opacity-40 disabled:cursor-not-allowed select-none;
   }
   /* liquid buttons: a light catch along the top edge + a colored glow */
-  .btn-primary {
-    @apply btn bg-brand text-white px-4 py-3 rounded-full;
+  .runner-root .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-semibold transition-opacity active:opacity-60 disabled:opacity-40 disabled:cursor-not-allowed select-none bg-brand text-white px-4 py-3 rounded-full;
     background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 55%);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.5),
       inset 0 -1px 0 rgba(0, 0, 0, 0.08),
       0 6px 18px rgb(var(--brand) / 0.32);
   }
-  .btn-ghost {
-    @apply btn text-brand px-4 py-3 rounded-full;
+  .runner-root .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 font-semibold transition-opacity active:opacity-60 disabled:opacity-40 disabled:cursor-not-allowed select-none text-brand px-4 py-3 rounded-full;
     background: rgba(255, 255, 255, 0.6);
     border: 0.5px solid rgba(255, 255, 255, 0.85);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 8px rgba(15, 23, 42, 0.06);
   }
-  .btn-danger {
-    @apply btn text-bad px-4 py-3 rounded-full;
+  .runner-root .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 font-semibold transition-opacity active:opacity-60 disabled:opacity-40 disabled:cursor-not-allowed select-none text-bad px-4 py-3 rounded-full;
     background: rgba(255, 255, 255, 0.6);
     border: 0.5px solid rgba(255, 255, 255, 0.85);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 8px rgba(15, 23, 42, 0.06);
   }
-  .input {
-    @apply rounded-xl px-3 py-2.5 text-ink nums placeholder:text-faint focus:outline-none focus:ring-2 focus:ring-brand/40;
+  .runner-root .input {
+    @apply rounded-xl px-3 py-2.5 text-ink placeholder:text-faint focus:outline-none focus:ring-2 focus:ring-brand/40;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
     background: rgba(255, 255, 255, 0.62);
     border: 0.5px solid rgba(255, 255, 255, 0.9);
     box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
   }
-  .chip {
+  .runner-root .chip {
     @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
   }
 }
@@ -93,21 +117,21 @@
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
-.card-in { animation: card-in 0.28s ease-out both; }
+.runner-root .card-in { animation: card-in 0.28s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .card-in { animation: none; }
+  .runner-root .card-in { animation: none; }
 }
 
 /* hide scrollbars on horizontal scroller rows */
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.runner-root .no-scrollbar::-webkit-scrollbar { display: none; }
+.runner-root .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* leaflet chrome tweaks — softer, matches the card radius */
-.leaflet-container {
+.runner-root .leaflet-container {
   font-family: inherit;
   background: #e5e5ea;
 }
-.leaflet-control-attribution {
+.runner-root .leaflet-control-attribution {
   font-size: 9px !important;
   background: rgba(255, 255, 255, 0.7) !important;
   color: #9ca3af !important;
@@ -118,7 +142,7 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
 }
-.rec-dot {
+.runner-root .rec-dot {
   animation: rec-pulse 1.4s ease-in-out infinite;
 }
 
@@ -130,7 +154,7 @@
   80% { transform: scale(1); opacity: 1; }
   100% { transform: scale(0.9) translateY(-12px); opacity: 0; }
 }
-.kudos-pop {
+.runner-root .kudos-pop {
   animation: kudos-pop 1.4s ease-in-out forwards;
   filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.12));
 }
@@ -143,14 +167,14 @@
    Falls back to solid fills without backdrop-filter or when the user asks
    for reduced transparency. */
 @layer components {
-.glass,
-.glass-dark,
-.glass-sheet,
-.glass-bar {
+.runner-root .glass,
+.runner-root .glass-dark,
+.runner-root .glass-sheet,
+.runner-root .glass-bar {
   -webkit-backdrop-filter: blur(24px) saturate(190%);
   backdrop-filter: blur(24px) saturate(190%);
 }
-.glass {
+.runner-root .glass {
   position: relative;
   isolation: isolate;
   background: rgba(255, 255, 255, 0.58);
@@ -161,7 +185,7 @@
     0 8px 32px rgba(0, 0, 0, 0.12),
     0 1px 3px rgba(0, 0, 0, 0.06);
 }
-.glass::before {
+.runner-root .glass::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -170,7 +194,7 @@
   pointer-events: none;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 45%);
 }
-.glass-dark {
+.runner-root .glass-dark {
   background: rgba(28, 28, 30, 0.6);
   color: #fff;
   border: 0.5px solid rgba(255, 255, 255, 0.18);
@@ -179,7 +203,7 @@
     0 8px 28px rgba(0, 0, 0, 0.22);
 }
 /* sheets need more body behind text: regular (not clear) glass */
-.glass-sheet {
+.runner-root .glass-sheet {
   -webkit-backdrop-filter: blur(40px) saturate(180%);
   backdrop-filter: blur(40px) saturate(180%);
   background: rgba(255, 255, 255, 0.82);
@@ -188,22 +212,22 @@
     0 -8px 40px rgba(0, 0, 0, 0.16);
 }
 /* edge-to-edge bar (scroll-edge top bar, sticky headers) */
-.glass-bar {
+.runner-root .glass-bar {
   background: rgba(255, 255, 255, 0.55);
   box-shadow: inset 0 -0.5px 0 rgba(0, 0, 0, 0.12);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass, .glass-sheet, .card { background: rgba(255, 255, 255, 0.94); }
-  .glass-dark { background: rgba(28, 28, 30, 0.94); }
-  .glass-bar { background: rgba(242, 242, 247, 0.97); }
+  .runner-root .glass, .runner-root .glass-sheet, .runner-root .card, .runner-root .card-pad { background: rgba(255, 255, 255, 0.94); }
+  .runner-root .glass-dark { background: rgba(28, 28, 30, 0.94); }
+  .runner-root .glass-bar { background: rgba(242, 242, 247, 0.97); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .glass, .glass-sheet, .card { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .liquid-bg { background: #f2f2f7 !important; }
-  .liquid-bg > * { display: none; }
-  .glass-dark { background: #1c1c1e; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .glass-bar { background: #f2f2f7; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .glass::before { display: none; }
+  .runner-root .glass, .runner-root .glass-sheet, .runner-root .card, .runner-root .card-pad { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .runner-root .liquid-bg { background: #f2f2f7 !important; }
+  .runner-root .liquid-bg > * { display: none; }
+  .runner-root .glass-dark { background: #1c1c1e; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .runner-root .glass-bar { background: #f2f2f7; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .runner-root .glass::before { display: none; }
 }
 }
 
@@ -211,7 +235,7 @@
    Glassmorphism needs color behind the glass. A fixed, softly drifting
    mesh: two blobs tinted from the user's accent (--brand) plus two cool
    neutrals, so the whole backdrop follows the chosen app color. */
-.liquid-bg {
+.runner-root .liquid-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -219,7 +243,7 @@
   pointer-events: none;
   background: linear-gradient(180deg, #f4f6fa 0%, #eceff5 100%);
 }
-.liquid-bg > span {
+.runner-root .liquid-bg > span {
   position: absolute;
   border-radius: 9999px;
   filter: blur(60px);
@@ -227,14 +251,14 @@
   will-change: transform;
   animation: blob-drift 22s ease-in-out infinite alternate;
 }
-.liquid-bg > span:nth-child(1) { width: 70vmax; height: 70vmax; top: -30vmax; left: -25vmax; background: rgb(var(--brand) / 0.38); }
-.liquid-bg > span:nth-child(2) { width: 55vmax; height: 55vmax; top: 20vh; right: -30vmax; background: rgba(90, 200, 250, 0.32); animation-duration: 28s; animation-delay: -6s; }
-.liquid-bg > span:nth-child(3) { width: 60vmax; height: 60vmax; bottom: -30vmax; left: -10vmax; background: rgba(175, 160, 255, 0.28); animation-duration: 32s; animation-delay: -12s; }
-.liquid-bg > span:nth-child(4) { width: 40vmax; height: 40vmax; bottom: 10vh; right: -10vmax; background: rgb(var(--brand) / 0.22); animation-duration: 26s; animation-delay: -3s; }
+.runner-root .liquid-bg > span:nth-child(1) { width: 70vmax; height: 70vmax; top: -30vmax; left: -25vmax; background: rgb(var(--brand) / 0.38); }
+.runner-root .liquid-bg > span:nth-child(2) { width: 55vmax; height: 55vmax; top: 20vh; right: -30vmax; background: rgba(90, 200, 250, 0.32); animation-duration: 28s; animation-delay: -6s; }
+.runner-root .liquid-bg > span:nth-child(3) { width: 60vmax; height: 60vmax; bottom: -30vmax; left: -10vmax; background: rgba(175, 160, 255, 0.28); animation-duration: 32s; animation-delay: -12s; }
+.runner-root .liquid-bg > span:nth-child(4) { width: 40vmax; height: 40vmax; bottom: 10vh; right: -10vmax; background: rgb(var(--brand) / 0.22); animation-duration: 26s; animation-delay: -3s; }
 @keyframes blob-drift {
   from { transform: translate3d(0, 0, 0) scale(1); }
   to { transform: translate3d(6vmax, 4vmax, 0) scale(1.08); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .liquid-bg > span { animation: none; }
+  .runner-root .liquid-bg > span { animation: none; }
 }

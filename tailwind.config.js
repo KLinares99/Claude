@@ -21,7 +21,20 @@ export default {
         card: '#FFFFFF',   // secondarySystemGroupedBackground
         fill: 'rgb(118 118 128 / 0.12)', // tertiarySystemFill
         good: '#248A3D',
-        bad: '#FF3B30'
+        bad: '#FF3B30',
+        // INVINCIBLE / FORGE palette — used only inside Workout mode.
+        forge: {
+          bg: '#0b1418',
+          panel: '#111e24',
+          panel2: '#16252c',
+          border: '#1e333b',
+          teal: '#37b6c4',
+          orange: '#e8a14b',
+          gold: '#f2c46a',
+          green: '#5fc48a',
+          red: '#d9695f',
+          dim: '#7c93a0'
+        }
       },
       fontFamily: {
         sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Segoe UI', 'system-ui', 'sans-serif']
