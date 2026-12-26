@@ -6,6 +6,7 @@ import RunHub from './components/run/RunHub';
 import CalisthenicsHub from './components/cal/CalisthenicsHub';
 import Knowledge from './components/Knowledge';
 import Schedule from './components/Schedule';
+import Workout from './components/Workout';
 import DataPanel from './components/DataPanel';
 import Toast from './components/ui/Toast';
 
@@ -13,6 +14,7 @@ const titles: Record<Tab, string> = {
   dashboard: 'INVINCIBLE',
   run: 'Run',
   cal: 'Calisthenics',
+  workout: 'Workout',
   knowledge: 'Knowledge',
   schedule: 'Schedule'
 };
@@ -52,6 +54,7 @@ export default function App() {
         {tab === 'dashboard' && <Dashboard onNavigate={setTab} />}
         {tab === 'run' && <RunHub />}
         {tab === 'cal' && <CalisthenicsHub />}
+        {tab === 'workout' && <Workout />}
         {tab === 'knowledge' && <Knowledge />}
         {tab === 'schedule' && <Schedule />}
       </main>

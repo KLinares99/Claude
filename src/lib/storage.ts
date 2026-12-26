@@ -28,7 +28,7 @@ export interface NodeState {
   masteredDate?: string;
 }
 
-export type SessionType = 'run' | 'cal';
+export type SessionType = 'run' | 'cal' | 'lift';
 
 export interface SessionEntry {
   id: string;
@@ -60,6 +60,10 @@ export interface ForgeData {
     walkBpm: number;
     weightLbs: number;
     name: string;
+  };
+  /** Per-day set completion for the Workout tab. Local-only; no DB required. */
+  workout: {
+    progress: Record<string, Record<string, boolean[]>>;
   };
 }
 
@@ -109,7 +113,8 @@ export function defaultData(): ForgeData {
       maxes: { pullups: 9, dips: 12, pushups: 25 }
     },
     sessions: seedSessionsFromRuns(runs),
-    settings: { runBpm: 170, walkBpm: 120, weightLbs: 175, name: 'Kev' }
+    settings: { runBpm: 170, walkBpm: 120, weightLbs: 175, name: 'Kev' },
+    workout: { progress: {} }
   };
 }
 
@@ -130,7 +135,10 @@ export function loadData(): ForgeData {
         maxes: { ...base.cal.maxes, ...(parsed.cal?.maxes ?? {}) }
       },
       sessions: parsed.sessions ?? base.sessions,
-      settings: { ...base.settings, ...(parsed.settings ?? {}) }
+      settings: { ...base.settings, ...(parsed.settings ?? {}) },
+      workout: {
+        progress: parsed.workout?.progress ?? base.workout.progress
+      }
     };
   } catch {
     return defaultData();

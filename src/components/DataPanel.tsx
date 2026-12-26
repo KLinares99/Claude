@@ -46,7 +46,10 @@ export default function DataPanel({ onClose }: { onClose: () => void }) {
             maxes: { ...d.cal.maxes, ...(parsed.cal?.maxes ?? {}) }
           },
           sessions: parsed.sessions ?? d.sessions,
-          settings: { ...d.settings, ...(parsed.settings ?? {}) }
+          settings: { ...d.settings, ...(parsed.settings ?? {}) },
+          workout: {
+            progress: parsed.workout?.progress ?? d.workout.progress
+          }
         }));
         toast('Backup restored ✓');
       } catch {
